@@ -1,17 +1,18 @@
-
 name: Build MeshNeo APK
 
 on:
-  push:
-    branches: [main, master]
   workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -20,15 +21,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Extract MeshNeo
+      - name: Extract project
         run: |
-          unzip -o MeshNeo_liquid_glass_fixed.zip -d MeshNeo-src
-          ls -la MeshNeo-src
+          unzip -o MeshNeo_liquid_glass_fixed_v2.zip -d MeshNeo-src
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build APK
+      - name: Build Debug APK
         run: |
           gradle -p MeshNeo-src --no-daemon assembleDebug
 
